@@ -1,5 +1,5 @@
 {
-  "name": "release-proof",
+  "name": "tarball-release-check",
   "version": "0.1.0",
   "description": "Verify npm tarballs before release with static checks and isolated consumer smoke tests.",
   "license": "MIT",

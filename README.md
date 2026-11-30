@@ -10,7 +10,14 @@ A package can pass its repository tests with untracked build output, hoisted wor
 
 Requires Node.js **22.20+ on the 22 line, 24, or 26**, plus npm when packing or running installation probes. [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json)
 
-Try ReleaseProof from a fresh checkout with the bundled examples.
+Install ReleaseProof in the project you want to check.
+
+```sh
+npm install --save-dev tarball-release-check
+npx release-proof check
+```
+
+To try a fresh checkout with the bundled examples, build the CLI first.
 
 ```sh
 npm ci
@@ -22,7 +29,7 @@ node dist/cli.js check examples/esm-package --strict --run-smoke
 To use this build in another project, run `npm pack --ignore-scripts` from the ReleaseProof checkout. Then install the resulting tarball from the project you want to check.
 
 ```sh
-npm install --save-dev /path/to/release-proof/release-proof-0.1.0.tgz
+npm install --save-dev /path/to/release-proof/tarball-release-check-0.1.0.tgz
 npx release-proof check
 ```
 
@@ -142,7 +149,7 @@ Scoring is optional. Each recorded check contributes 1 point for a pass, 0.5 for
 ## API
 
 ```ts
-import { verifyPackage, renderReport } from 'release-proof'
+import { verifyPackage, renderReport } from 'tarball-release-check'
 
 const report = await verifyPackage({
   cwd: process.cwd(),
@@ -155,7 +162,7 @@ console.log(renderReport(report, 'json'))
 process.exitCode = report.exitCode
 ```
 
-CommonJS consumers can use `require('release-proof')`. Other exports include `inspectTarball`, `parsePackageMetadata`, `runRules`, `listRules`, and `ReleaseProofError`. [API reference](docs/api.md)
+CommonJS consumers can use `require('tarball-release-check')`. Other exports include `inspectTarball`, `parsePackageMetadata`, `runRules`, `listRules`, and `ReleaseProofError`. [API reference](docs/api.md)
 
 ## Workspaces
 
