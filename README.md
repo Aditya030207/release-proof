@@ -8,19 +8,25 @@ A package can pass its repository tests with untracked build output, hoisted wor
 
 ## Quick start
 
-Requires Node.js **22.20+ on the 22 line, 24, or 26**, plus npm when packing or running installation probes. These are maintained release lines. [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json)
+Requires Node.js **22.20+ on the 22 line, 24, or 26**, plus npm when packing or running installation probes. [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json)
+
+Try ReleaseProof from a fresh checkout with the bundled examples.
 
 ```sh
+npm ci
 npm run build
-npx release-proof check
-npx release-proof check --strict --run-smoke
+node dist/cli.js check examples/valid-package --strict
+node dist/cli.js check examples/esm-package --strict --run-smoke
 ```
 
-For a repeatable workflow, add it to your dev dependencies.
+To use this build in another project, run `npm pack --ignore-scripts` from the ReleaseProof checkout. Then install the resulting tarball from the project you want to check.
 
 ```sh
-npm install --save-dev release-proof
+npm install --save-dev /path/to/release-proof/release-proof-0.1.0.tgz
+npx release-proof check
 ```
+
+Add a script if your project runs the check regularly.
 
 ```json
 {
@@ -163,9 +169,9 @@ npx release-proof check --workspace packages/utils --strict
 
 ## CI and release
 
-Use the repository's verification workflow as a starting point. Install dependencies with `npm ci`, build and test, then call ReleaseProof with strict policy. Upload the JSON report with an `if: always()` step. Put any publishing job downstream of the verification job so findings that violate policy block it.
+In a GitHub Actions verification job, install dependencies with `npm ci`, build and test, then call ReleaseProof with strict policy. Upload the JSON report with an `if: always()` step. Put any publishing job downstream of verification so findings that violate policy block it.
 
-Building explicitly before packing keeps lifecycle hooks predictable. Teams using a prepublication script can run `release-proof check --strict` there. ReleaseProof's inner pack disables lifecycle scripts to prevent recursive invocation. [GitHub Actions workflow](.github/workflows/ci.yml) · [Publishing checklist](docs/publishing.md)
+Building explicitly before packing keeps lifecycle hooks predictable. Teams using a prepublication script can run `release-proof check --strict` there. ReleaseProof's inner pack disables lifecycle scripts to prevent recursive invocation. [Publishing checklist](docs/publishing.md)
 
 ## Security and limits
 
