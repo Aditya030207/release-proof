@@ -1,0 +1,5 @@
+dist/
+coverage/
+reports/
+*.tgz
+package-lock.json

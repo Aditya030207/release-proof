@@ -1,0 +1,12 @@
+{
+  "maxPackageSize": "120KB",
+  "smoke": {
+    "cli": { "release-proof": "--version" },
+    "typescript": ["nodenext", "bundler"],
+    "exports": {
+      "import": { ".": ["verifyPackage", "inspectTarball", "renderReport"] },
+      "require": { ".": ["verifyPackage", "inspectTarball", "renderReport"] }
+    }
+  },
+  "reports": { "score": true }
+}

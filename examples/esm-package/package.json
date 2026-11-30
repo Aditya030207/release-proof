@@ -1,0 +1,13 @@
+{
+  "name": "rp-example-esm-package",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./index.js"
+    },
+    "./features/*": "./features/*.js",
+    "./features/private": null
+  }
+}

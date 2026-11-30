@@ -1,0 +1,7 @@
+{
+  "name": "rp-example-valid-package",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "index.cjs"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rp-example-broken-package",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./helpers": "./dist/helpers.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "index.mjs"
+  ],
+  "devDependencies": {
+    "demo-dev-only": "^1.0.0"
+  }
+}

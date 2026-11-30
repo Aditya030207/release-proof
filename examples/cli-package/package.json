@@ -1,0 +1,9 @@
+{
+  "name": "rp-example-cli-package",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "rp-example": "./bin.cjs"
+  }
+}

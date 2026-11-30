@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="160" viewBox="0 0 670 160" role="img" aria-labelledby="title description">
+  <title id="title">ReleaseProof</title>
+  <desc id="description">An npm package box with a verification check. Ship packages, not surprises.</desc>
+  <rect width="670" height="160" rx="22" fill="#0f172a"/>
+  <path d="M30 58 78 31l48 27v52l-48 27-48-27zM30 58l48 27 48-27M78 85v52M55 44l47 27" fill="#172640" stroke="#a7f3d0" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="114" cy="106" r="23" fill="#10b981" stroke="#0f172a" stroke-width="4"/>
+  <path d="m104 106 7 7 13-15" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="163" y="83" font-size="53" font-weight="700" fill="#f8fafc" letter-spacing="-1.5">ReleaseProof</text>
+    <text x="166" y="117" font-size="21" fill="#cbd5e1">Ship packages, not surprises.</text>
+  </g>
+</svg>
